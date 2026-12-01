@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía &amp; Lab Soporte IT N1/N2 | Sandra Teletor</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-light">
+
+  <nav class="navbar navbar-dark custom-nav">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-arrow-left me-2"></i>Volver al Portfolio
+      </a>
+      <span class="navbar-text text-light small">ASIR · Helpdesk N1/N2 Runbooks</span>
+    </div>
+  </nav>
+
+  <header class="hero-section text-white py-4">
+    <div class="container">
+      <h1 class="h2 fw-bold mb-2">Guía Práctica de Soporte IT y Sistemas (N1/N2)</h1>
+      <p class="mb-0 text-light small">
+        Procedimientos técnicos documentados por Sandra Teletor para diagnóstico de red, administración de permisos, backups y webs en producción.
+      </p>
+    </div>
+  </header>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- Caso 1 -->
+        <div class="col-lg-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge bg-primary mb-2">Ticket #01 · Redes / DNS</span>
+              <h2 class="h5 fw-bold">Usuario sin acceso a internet o recursos internos</h2>
+              <p class="small text-muted"><strong>Diagnóstico paso a paso (Windows/Linux):</strong></p>
+              <ol class="small mb-3">
+                <li>Comprobar capa física/Wi-Fi y obtener configuración IP: <code>ipconfig /all</code> (o <code>ip a</code> en Linux). Verificar si tiene IP válida o APIPA (<code>169.254.x.x</code>).</li>
+                <li>Probar conectividad local hacia la puerta de enlace: <code>ping &lt;gateway&gt;</code>.</li>
+                <li>Probar salida por IP directa (<code>ping 8.8.8.8</code>) para aislar si el fallo es de ruta o de DNS.</li>
+                <li>Validar resolución de nombres: <code>nslookup dominio.com</code> y vaciar caché si procede (<code>ipconfig /flushdns</code>).</li>
+                <li>Renovar concesión DHCP: <code>ipconfig /release &amp;&amp; ipconfig /renew</code>.</li>
+              </ol>
+              <div class="small bg-light p-2 rounded border">
+                <strong>Resultado esperado:</strong> Aislar en menos de 3 minutos si el incidente pertenece al equipo cliente, al servidor DHCP/DNS o al ISP.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 2 -->
+        <div class="col-lg-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge bg-success mb-2">Ticket #02 · Sistemas / Permisos</span>
+              <h2 class="h5 fw-bold">Gestión de usuarios y error de acceso a carpeta compartida</h2>
+              <p class="small text-muted"><strong>Protocolo bajo principio de mínimo privilegio:</strong></p>
+              <ol class="small mb-3">
+                <li>Verificar estado de la cuenta (¿bloqueada o contraseña caducada?) y pertenencia a grupos de seguridad en Windows Server / AD.</li>
+                <li>En entornos Windows compartidos, revisar <strong>tanto permisos de recurso compartido (SMB) como permisos NTFS</strong> (se aplica el más restrictivo).</li>
+                <li>En entornos Linux, inspeccionar propietario y permisos con <code>ls -la</code> y corregir con <code>chown</code> / <code>chmod</code> (ej. <code>chmod 750</code>).</li>
+                <li>Documentar el cambio en el ticket solicitando validación al usuario antes de cerrar la incidencia.</li>
+              </ol>
+              <div class="small bg-light p-2 rounded border">
+                <strong>Buena práctica:</strong> Asignar permisos a <em>grupos</em> y nunca a usuarios individuales para facilitar auditorías.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 3 -->
+        <div class="col-lg-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge bg-dark mb-2">Ticket #03 · Backups &amp; Continuidad</span>
+              <h2 class="h5 fw-bold">Verificación de copias de seguridad y restauración</h2>
+              <p class="small text-muted"><strong>Checklist aplicado en entorno de servidores y equipos cliente:</strong></p>
+              <ol class="small mb-3">
+                <li>Seguir la regla <strong>3-2-1</strong>: 3 copias de los datos, en 2 soportes distintos, con 1 copia fuera de la ubicación principal.</li>
+                <li>Revisar logs diarios de copias completas e incrementales para detectar archivos bloqueados o falta de espacio.</li>
+                <li><strong>Prueba periódica de restauración</strong> en entorno aislado/carpeta temporal: un backup no verificado no garantiza recuperación.</li>
+                <li>Confirmar integridad de archivos críticos antes de aplicar actualizaciones o cambios en producción.</li>
+              </ol>
+              <div class="small bg-light p-2 rounded border">
+                <strong>Experiencia real:</strong> Ejecución y verificación de backups y restauraciones en prácticas remotas de ASIR (CIC Batá).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caso 4 -->
+        <div class="col-lg-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge bg-info text-dark mb-2">Ticket #04 · Web &amp; Producción</span>
+              <h2 class="h5 fw-bold">Error 404 / Recursos rotos o SSL tras despliegue web</h2>
+              <p class="small text-muted"><strong>Flujo rápido de resolución (ASIR + Web):</strong></p>
+              <ol class="small mb-3">
+                <li>Abrir DevTools del navegador (<strong>F12 $\rightarrow$ Console y Network</strong>) para localizar códigos 404/500 o rutas relativas rotas (ej. <code>/css/styles.css</code>).</li>
+                <li>Comprobar sensibilidad a mayúsculas/minúsculas en servidores Linux y Vercel (<code>Styles.css</code> $\neq$ <code>styles.css</code>).</li>
+                <li>Verificar certificado HTTPS/SSL y propagación de registros DNS (<code>A</code> / <code>CNAME</code>).</li>
+                <li>Si falla una actualización reciente, aplicar rollback inmediato mediante historial de <code>Git</code> / redeploy en Vercel.</li>
+              </ol>
+              <div class="small bg-light p-2 rounded border">
+                <strong>Resultado:</strong> Minimizar tiempo de caída conectando administración de sistemas con desarrollo web.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-3 bg-dark text-white-50 text-center small">
+    <div class="container">
+      © 2026 Sandra Teletor · <a href="index.html" class="text-info text-decoration-none">sandrateletor.vercel.app</a>
+    </div>
+  </footer>
+
+</body>
+</html>
