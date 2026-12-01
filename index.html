@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sandra Teletor | Técnica IT (ASIR) &amp; Desarrollo Web</title>
-  <meta name="description" content="Portfolio técnico de Sandra Teletor: Soporte IT, Sistemas (ASIR), Azure AZ-900, Ciberseguridad y Desarrollo Web (HTML5, CSS3, JS, Bootstrap)." />
+  <meta name="description" content="Portfolio técnico de Sandra Teletor: Soporte IT, Sistemas (ASIR), Azure AZ-900, Ciberseguridad y Desarrollo Web (HTML5, CSS3, JS, Bootstrap, Vercel)." />
+  <meta property="og:title" content="Sandra Teletor | Técnica IT (ASIR) & Desarrollo Web" />
+  <meta property="og:url" content="https://sandrateletor.vercel.app/" />
+  <meta property="og:type" content="website" />
 
-  <!-- Bootstrap 5.3 CSS & Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
@@ -21,11 +23,16 @@
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto gap-lg-3">
-          <li class="nav-item"><a class="nav-link" href="#perfil">Perfil</a></li>
-          <li class="nav-item"><a class="nav-link" href="#skills">Competencias</a></li>
-          <li class="nav-item"><a class="nav-link" href="#proyectos">Proyectos</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#perfil" data-i18n="nav_profile">Perfil</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills" data-i18n="nav_skills">Competencias</a></li>
+          <li class="nav-item"><a class="nav-link" href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto" data-i18n="nav_contact">Contacto</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <button id="langToggle" class="btn btn-sm btn-outline-info fw-semibold" type="button">
+              EN / ES
+            </button>
+          </li>
         </ul>
       </div>
     </div>
@@ -36,20 +43,20 @@
     <div class="container py-4">
       <div class="row align-items-center g-4">
         <div class="col-lg-8">
-          <span class="badge bg-info text-dark mb-3 fw-semibold">
+          <span class="badge bg-info text-dark mb-3 fw-semibold" data-i18n="hero_badge">
             Disponibilidad inmediata · Permiso de trabajo en vigor · Inglés B2
           </span>
           <h1 class="display-5 fw-bold mb-3">Sandra Teletor</h1>
-          <p class="lead mb-4 text-light">
+          <p class="lead mb-4 text-light" data-i18n="hero_subtitle">
             Técnica IT Junior (<strong>ASIR</strong>) · Certificada <strong>Azure AZ-900</strong> ·
             Ciberseguridad (300 h) · Desarrollo Web (570 h)
           </p>
           <div class="d-flex flex-wrap gap-3">
             <a href="#proyectos" class="btn btn-light fw-semibold px-4">
-              <i class="bi bi-folder2-open me-2"></i>Ver Proyectos
+              <i class="bi bi-folder2-open me-2"></i><span data-i18n="btn_projects">Ver Proyectos</span>
             </a>
             <a href="#contacto" class="btn btn-outline-light px-4">
-              <i class="bi bi-envelope me-2"></i>Contactar
+              <i class="bi bi-envelope me-2"></i><span data-i18n="btn_contact">Contactar</span>
             </a>
             <a href="https://github.com/sandraMartina" target="_blank" rel="noopener" class="btn btn-outline-info px-4">
               <i class="bi bi-github me-2"></i>GitHub
@@ -58,12 +65,12 @@
         </div>
         <div class="col-lg-4">
           <div class="card hero-card p-3 text-dark shadow">
-            <h2 class="h6 fw-bold text-uppercase text-primary mb-3">Resumen Rápido</h2>
+            <h2 class="h6 fw-bold text-uppercase text-primary mb-3" data-i18n="summary_title">Resumen Rápido</h2>
             <ul class="list-unstyled small mb-0 d-grid gap-2">
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>FP Superior ASIR + 4,5 meses prácticas</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Soporte IT remoto, backups y servidores</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>HTML5, CSS3, JS, Bootstrap, Git/GitHub</li>
-              <li><i class="bi bi-check-circle-fill text-success me-2"></i>Movilidad: Asturias, Madrid y toda España</li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><span data-i18n="sum_1">FP Superior ASIR + 4,5 meses prácticas IT/Web</span></li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><span data-i18n="sum_2">Soporte IT remoto, backups y servidores</span></li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><span data-i18n="sum_3">HTML5, CSS3, JS, Bootstrap, GitHub y Vercel</span></li>
+              <li><i class="bi bi-check-circle-fill text-success me-2"></i><span data-i18n="sum_4">Movilidad: Asturias, Madrid y toda España</span></li>
             </ul>
           </div>
         </div>
@@ -71,24 +78,24 @@
     </div>
   </header>
 
-  <!-- Perfil / Sobre mí -->
+  <!-- Perfil -->
   <section id="perfil" class="py-5 bg-light">
     <div class="container">
-      <h2 class="section-title mb-4">Perfil Profesional</h2>
+      <h2 class="section-title mb-4" data-i18n="profile_title">Perfil Profesional</h2>
       <div class="row g-4">
         <div class="col-lg-7">
-          <p>
+          <p data-i18n="profile_p1">
             Soy <strong>Técnica en Administración de Sistemas Informáticos en Red (ASIR)</strong> con formación complementaria
             en <strong>Ciberseguridad (300 h)</strong> y un <strong>Certificado de Profesionalidad en Confección y Publicación de Páginas Web (570 h)</strong>.
           </p>
-          <p class="mb-0">
+          <p class="mb-0" data-i18n="profile_p2">
             Cuento con experiencia práctica en <strong>soporte técnico remoto, copias de seguridad, administración básica de Windows Server</strong>
-            y desarrollo/mantenimiento web en equipo con <strong>Git y GitHub</strong>. Además, trabajé 3 años en Londres, lo que me permite comunicarme con soltura en inglés (B2).
+            y desarrollo/mantenimiento web en equipo con <strong>Git, GitHub y despliegue en Vercel</strong>. Además, trabajé 3 años en Londres, lo que me permite comunicarme con soltura en inglés (B2).
           </p>
         </div>
         <div class="col-lg-5">
           <div class="p-4 bg-white rounded border h-100">
-            <h3 class="h6 fw-bold mb-3"><i class="bi bi-award text-primary me-2"></i>Certificaciones Clave</h3>
+            <h3 class="h6 fw-bold mb-3"><i class="bi bi-award text-primary me-2"></i><span data-i18n="certs_title">Certificaciones Clave</span></h3>
             <ul class="list-unstyled small mb-0 d-grid gap-2">
               <li><strong>Microsoft Azure Fundamentals (AZ-900)</strong></li>
               <li><strong>Certificado Profesionalidad Web (570 h)</strong> — SEPE (2026)</li>
@@ -105,13 +112,13 @@
   <!-- Competencias -->
   <section id="skills" class="py-5">
     <div class="container">
-      <h2 class="section-title mb-4">Competencias Técnicas</h2>
+      <h2 class="section-title mb-4" data-i18n="skills_title">Competencias Técnicas</h2>
       <div class="row g-4">
         <div class="col-md-6 col-lg-3">
           <div class="card h-100 shadow-sm border-0 skill-card">
             <div class="card-body">
-              <h3 class="h6 fw-bold text-primary"><i class="bi bi-pc-display me-2"></i>Sistemas &amp; Soporte</h3>
-              <p class="small text-muted mb-0">
+              <h3 class="h6 fw-bold text-primary"><i class="bi bi-pc-display me-2"></i><span data-i18n="sk1_title">Sistemas &amp; Soporte</span></h3>
+              <p class="small text-muted mb-0" data-i18n="sk1_desc">
                 Windows Server, Linux, soporte remoto, usuarios y permisos, copias de seguridad y restauración, VMware, VirtualBox.
               </p>
             </div>
@@ -120,8 +127,8 @@
         <div class="col-md-6 col-lg-3">
           <div class="card h-100 shadow-sm border-0 skill-card">
             <div class="card-body">
-              <h3 class="h6 fw-bold text-primary"><i class="bi bi-shield-lock me-2"></i>Redes &amp; Seguridad</h3>
-              <p class="small text-muted mb-0">
+              <h3 class="h6 fw-bold text-primary"><i class="bi bi-shield-lock me-2"></i><span data-i18n="sk2_title">Redes &amp; Seguridad</span></h3>
+              <p class="small text-muted mb-0" data-i18n="sk2_desc">
                 TCP/IP, DHCP, DNS, SNMP, Wireshark, Nmap, hardening, marco NIST, análisis de vulnerabilidades, SQLi/XSS (laboratorio).
               </p>
             </div>
@@ -130,9 +137,9 @@
         <div class="col-md-6 col-lg-3">
           <div class="card h-100 shadow-sm border-0 skill-card">
             <div class="card-body">
-              <h3 class="h6 fw-bold text-primary"><i class="bi bi-code-slash me-2"></i>Desarrollo Web</h3>
-              <p class="small text-muted mb-0">
-                HTML5, CSS3, JavaScript, Bootstrap, diseño responsive, Git, GitHub, pruebas funcionales y publicación web.
+              <h3 class="h6 fw-bold text-primary"><i class="bi bi-code-slash me-2"></i><span data-i18n="sk3_title">Desarrollo Web</span></h3>
+              <p class="small text-muted mb-0" data-i18n="sk3_desc">
+                HTML5, CSS3, JavaScript, Bootstrap, diseño responsive, Git, GitHub, despliegue en Vercel y mantenimiento web.
               </p>
             </div>
           </div>
@@ -140,8 +147,8 @@
         <div class="col-md-6 col-lg-3">
           <div class="card h-100 shadow-sm border-0 skill-card">
             <div class="card-body">
-              <h3 class="h6 fw-bold text-primary"><i class="bi bi-cloud-check me-2"></i>Cloud &amp; Datos</h3>
-              <p class="small text-muted mb-0">
+              <h3 class="h6 fw-bold text-primary"><i class="bi bi-cloud-check me-2"></i><span data-i18n="sk4_title">Cloud &amp; Datos</span></h3>
+              <p class="small text-muted mb-0" data-i18n="sk4_desc">
                 Microsoft Azure (AZ-900), AWS EC2 (básico), MySQL, SQL Server.
               </p>
             </div>
@@ -154,52 +161,82 @@
   <!-- Proyectos -->
   <section id="proyectos" class="py-5 bg-light">
     <div class="container">
-      <h2 class="section-title mb-4">Proyectos y Experiencia Práctica</h2>
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <h2 class="section-title mb-0" data-i18n="projects_title">Proyectos y Experiencia Práctica</h2>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Filtrar proyectos">
+          <button type="button" class="btn btn-outline-primary filter-btn active" data-filter="all" data-i18n="filter_all">Todos</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="systems" data-i18n="filter_sys">Sistemas &amp; Seguridad</button>
+          <button type="button" class="btn btn-outline-primary filter-btn" data-filter="web" data-i18n="filter_web">Desarrollo Web</button>
+        </div>
+      </div>
+
       <div class="row g-4">
 
-        <!-- Proyecto 1 -->
-        <div class="col-md-6 col-lg-4">
+        <!-- Proyecto 1: Helpdesk Lab (ASIR) -->
+        <div class="col-md-6 col-lg-6 project-item" data-category="systems">
+          <div class="card h-100 shadow-sm border-success">
+            <div class="card-body d-flex flex-column">
+              <span class="badge bg-success align-self-start mb-2">ASIR · Helpdesk N1/N2</span>
+              <h3 class="h5 fw-bold" data-i18n="p3_title">Guía &amp; Lab Soporte IT / Sistemas</h3>
+              <p class="small text-muted flex-grow-1" data-i18n="p3_desc">
+                Casos reales de resolución de incidencias N1/N2: diagnóstico DNS/red, gestión de permisos Windows/Linux,
+                copias de seguridad 3-2-1 y errores web tras despliegue.
+              </p>
+              <div class="d-flex justify-content-between align-items-center mt-2">
+                <span class="small fw-semibold text-secondary">Windows Server · Linux · Redes · Backups</span>
+                <a href="helpdesk-lab.html" class="btn btn-sm btn-success">
+                  <i class="bi bi-journal-code me-1"></i><span data-i18n="p3_btn">Abrir Guía Técnica</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Proyecto 2: Sofitar -->
+        <div class="col-md-6 col-lg-6 project-item" data-category="web">
           <div class="card h-100 shadow-sm">
             <div class="card-body d-flex flex-column">
               <span class="badge bg-primary align-self-start mb-2">Web · Prácticas Sofitar</span>
-              <h3 class="h5 fw-bold">Web Corporativa Sofitar</h3>
-              <p class="small text-muted flex-grow-1">
+              <h3 class="h5 fw-bold" data-i18n="p1_title">Web Corporativa Sofitar</h3>
+              <p class="small text-muted flex-grow-1" data-i18n="p1_desc">
                 Desarrollo colaborativo en equipo de 4 personas con HTML5, CSS3, JavaScript y Bootstrap.
                 Control de versiones con Git/GitHub, maquetación responsive y pruebas funcionales.
               </p>
-              <div class="small fw-semibold text-secondary">Stack: HTML5 · CSS3 · JS · Bootstrap · Git</div>
+              <div class="small fw-semibold text-secondary mt-2">Stack: HTML5 · CSS3 · JS · Bootstrap · Git</div>
             </div>
           </div>
         </div>
 
-        <!-- Proyecto 2 -->
-        <div class="col-md-6 col-lg-4">
+        <!-- Proyecto 3: Cybersecurity Portfolio -->
+        <div class="col-md-6 col-lg-6 project-item" data-category="systems">
           <div class="card h-100 shadow-sm">
             <div class="card-body d-flex flex-column">
               <span class="badge bg-dark align-self-start mb-2">Ciberseguridad · GitHub</span>
-              <h3 class="h5 fw-bold">Portafolio de Ciberseguridad</h3>
-              <p class="small text-muted flex-grow-1">
+              <h3 class="h5 fw-bold" data-i18n="p2_title">Portafolio de Ciberseguridad</h3>
+              <p class="small text-muted flex-grow-1" data-i18n="p2_desc">
                 Documentación práctica de hardening, análisis de vulnerabilidades, SQL, marco NIST
                 y playbooks de respuesta ante incidentes (phishing y análisis de tráfico).
               </p>
-              <a href="https://github.com/sandraMartina/Cybersecurity-Portfolio" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark mt-2">
-                <i class="bi bi-github me-1"></i>Ver en GitHub
-              </a>
+              <div class="mt-2">
+                <a href="https://github.com/sandraMartina/Cybersecurity-Portfolio" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark">
+                  <i class="bi bi-github me-1"></i>GitHub Repo
+                </a>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Proyecto 3 (El que ampliaremos en el Paso 2) -->
-        <div class="col-md-6 col-lg-4">
-          <div class="card h-100 shadow-sm border-primary">
+        <!-- Proyecto 4: Este Portfolio + Vercel -->
+        <div class="col-md-6 col-lg-6 project-item" data-category="web">
+          <div class="card h-100 shadow-sm">
             <div class="card-body d-flex flex-column">
-              <span class="badge bg-success align-self-start mb-2">ASIR · Helpdesk Lab</span>
-              <h3 class="h5 fw-bold">Guía &amp; Lab Soporte IT / Sistemas</h3>
-              <p class="small text-muted flex-grow-1">
-                Casos prácticos de resolución de incidencias N1/N2 (DNS, DHCP, permisos, copias de seguridad)
-                y administración de entornos Windows Server y Linux. <em>(En ampliación)</em>
+              <span class="badge bg-info text-dark align-self-start mb-2">Web · Vercel CI/CD</span>
+              <h3 class="h5 fw-bold" data-i18n="p4_title">Portfolio Técnico &amp; CI/CD</h3>
+              <p class="small text-muted flex-grow-1" data-i18n="p4_desc">
+                Sitio web responsive y bilingüe (ES/EN) construido desde cero con HTML5, CSS3, JavaScript y Bootstrap 5,
+                con integración continua desde GitHub hacia Vercel.
               </p>
-              <div class="small fw-semibold text-secondary">Stack: Windows Server · Linux · Redes · Backups</div>
+              <div class="small fw-semibold text-secondary mt-2">Stack: HTML5 · CSS3 · JS · Bootstrap · Vercel</div>
             </div>
           </div>
         </div>
@@ -211,8 +248,8 @@
   <!-- Contacto -->
   <section id="contacto" class="py-5">
     <div class="container text-center">
-      <h2 class="section-title d-inline-block mb-3">Contacto</h2>
-      <p class="text-muted mb-4">
+      <h2 class="section-title d-inline-block mb-3" data-i18n="contact_title">Contacto</h2>
+      <p class="text-muted mb-4" data-i18n="contact_desc">
         Busco incorporación inmediata en <strong>Soporte IT / Sistemas Junior</strong> o <strong>Desarrollo Web Frontend</strong> (Asturias, Madrid o remoto).
       </p>
       <div class="d-flex justify-content-center flex-wrap gap-3">
@@ -231,10 +268,11 @@
 
   <footer class="py-3 bg-dark text-white-50 text-center small">
     <div class="container">
-      © 2026 Sandra Teletor · Construido con HTML5, CSS3 &amp; Bootstrap 5
+      © 2026 Sandra Teletor · sandrateletor.vercel.app · HTML5, CSS3, JS &amp; Bootstrap 5
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
