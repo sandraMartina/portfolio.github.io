@@ -63,11 +63,14 @@ document.addEventListener("DOMContentLoaded", () => {
       p4_title: "Tech Portfolio &amp; CI/CD",
       p4_desc: "Bilingual (ES/EN) responsive portfolio built from scratch with HTML5, CSS3, JavaScript &amp; Bootstrap 5, with continuous deployment from GitHub to Vercel.",
       contact_title: "Contact",
-      contact_desc: "Available immediately for <strong>Junior IT Support / Systems</strong> or <strong>Junior Frontend Web</strong> roles (Asturias, Madrid or remote)."
+      contact_desc: "Available immediately for <strong>Junior IT Support / Systems</strong> or <strong>Junior Frontend Web</strong> roles (Asturias, Madrid or remote).",
+      btn_gmail: "Email via Gmail",
+      btn_outlook: "Email via Outlook",
+      btn_copy_email: "Copy: sandrateletor7@gmail.com",
+      btn_mailto: "Open default mail app"
     }
   };
 
-  // Store original Spanish HTML on load
   const elements = document.querySelectorAll("[data-i18n]");
   const originalEs = {};
   elements.forEach((el) => {
@@ -91,6 +94,32 @@ document.addEventListener("DOMContentLoaded", () => {
           el.innerHTML = originalEs[key];
         }
       });
+    });
+  }
+
+  // 3. Copy Email to Clipboard
+  const copyBtn = document.getElementById("copyEmailBtn");
+  const copyText = document.getElementById("copyEmailText");
+
+  if (copyBtn && copyText) {
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("sandrateletor7@gmail.com");
+        copyText.textContent = currentLang === "en" ? "Email copied!" : "¡Email copiado!";
+        copyBtn.classList.remove("btn-outline-dark");
+        copyBtn.classList.add("btn-success");
+
+        setTimeout(() => {
+          copyText.textContent =
+            currentLang === "en"
+              ? translations.en.btn_copy_email
+              : originalEs.btn_copy_email;
+          copyBtn.classList.remove("btn-success");
+          copyBtn.classList.add("btn-outline-dark");
+        }, 2000);
+      } catch (err) {
+        alert("sandrateletor7@gmail.com");
+      }
     });
   }
 });
